@@ -1,17 +1,16 @@
 # books-scraper
 
-Sample web scraping project.
+Sample data projects: scrape, clean, report.
 
-Scrapes 1000 books from [books.toscrape.com](http://books.toscrape.com) (a practice site made for scraping), cleans the prices, and exports everything to an Excel file.
+Scrapes 1000 books from books.toscrape.com (a practice site made for scraping), cleans the prices, and exports everything to an Excel file. Two more scripts clean a messy CSV and build an Excel report.
 
-## What it does
+## Scripts
 
-- Loops over all 50 catalogue pages
-- Extracts title, price and star rating for each book
-- Cleans the price (removes the £ sign, converts to a number)
-- Saves the result to `books.xlsx`
+- `scraper.py`: loops over all 50 catalogue pages, extracts title, price and star rating, cleans the price, and saves `books.xlsx`
+- `clean_data.py`: cleans `messy.csv` (trims spaces, fixes name and city case, removes duplicates, turns bad prices into empty values, flags invalid phone numbers) and saves `clean.csv`
+- `report.py`: reads `books.xlsx`, prints the average price, the 10 most expensive books and the rating counts, and saves `report.xlsx` with 3 sheets: data, ratings, top10
 
-## Output columns
+## Output columns (books.xlsx)
 
 | title | price_gbp | rating |
 |-------|-----------|--------|
@@ -21,9 +20,11 @@ Scrapes 1000 books from [books.toscrape.com](http://books.toscrape.com) (a pract
 ```
 pip install requests beautifulsoup4 pandas openpyxl
 python scraper.py
+python report.py
+python clean_data.py
 ```
 
-Takes about 30 seconds. The last line printed is `done 1000`.
+`scraper.py` takes about 30 seconds. The last line printed is `done 1000`.
 
 ## Tools
 
